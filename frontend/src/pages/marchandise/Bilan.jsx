@@ -276,7 +276,7 @@ export default function Bilan({ titre = "Bilan des expéditions", parAgent = fal
         {affiche && (
           <div className={complet ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" : "grid grid-cols-1 sm:grid-cols-3 gap-3"}>
             <Card className="relative overflow-hidden p-3.5">
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-500 to-indigo-500 opacity-80" />
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--primary)] to-[var(--primary-end)] opacity-85" />
               <div className="stat-head">
                 <div className="min-w-0">
                   <div className="text-xl sm:text-2xl font-normal tracking-tight tabular-nums text-foreground break-words">{nombre(affiche.expeditions)}</div>

@@ -48,7 +48,7 @@ const TableRow = React.forwardRef(({ className, ...props }, ref) => (
     ref={ref}
     data-slot="table-row"
     className={cn(
-      "border-b border-slate-900/8 dark:border-white/[0.07] transition-colors hover:bg-slate-900/[0.03] dark:hover:bg-white/[0.04] data-[state=selected]:bg-violet-500/10",
+      "border-b border-slate-900/8 dark:border-white/[0.07] transition-colors hover:bg-slate-900/[0.03] dark:hover:bg-white/[0.04] data-[state=selected]:bg-[var(--primary-soft)]",
       className
     )}
     {...props}

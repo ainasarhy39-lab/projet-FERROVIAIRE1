@@ -160,15 +160,6 @@ function ToastItem({ toast, onDismiss, onResolve }) {
           <XIcon size={14} />
         </button>
       </div>
-
-      {toast.duration > 0 && (
-        <div className="toast-progress" aria-hidden="true">
-          <div
-            className="toast-progress-bar"
-            style={{ animationDuration: `${toast.duration}ms` }}
-          />
-        </div>
-      )}
     </div>
   );
 }

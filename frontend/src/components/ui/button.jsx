@@ -11,13 +11,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-white/15 bg-gradient-to-r from-[#8b2cf5] via-[#7c3aed] to-[#4f46e5] text-white shadow-[0_0_22px_rgba(124,58,237,0.42)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:brightness-110",
+          "border border-white/15 bg-gradient-to-r from-[var(--primary)] to-[var(--primary-end)] text-primary-foreground shadow-[0_2px_14px_var(--primary-glow)] hover:brightness-110",
         destructive:
           "border border-red-400/25 bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-[0_0_18px_rgba(220,38,38,0.28)] hover:brightness-110",
         success:
           "border border-emerald-400/25 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-[0_0_18px_rgba(16,185,129,0.26)] hover:brightness-110",
         outline:
-          "border border-slate-900/15 dark:border-white/[0.15] bg-white/70 dark:bg-[#0d0b1a]/65 backdrop-blur-xl text-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:bg-white/95 dark:hover:bg-white/[0.08] hover:border-violet-500/45 dark:hover:border-white/30",
+          "border border-slate-900/15 dark:border-white/[0.15] bg-white dark:bg-neutral-950 text-foreground hover:bg-slate-50 dark:hover:bg-neutral-900 hover:border-[var(--primary-border)]",
         secondary:
           "border border-slate-900/10 dark:border-white/[0.12] bg-slate-900/5 dark:bg-white/[0.06] backdrop-blur-xl text-foreground hover:bg-slate-900/10 dark:hover:bg-white/[0.11]",
         ghost:

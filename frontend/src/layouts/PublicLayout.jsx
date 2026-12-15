@@ -23,7 +23,7 @@ export default function PublicLayout() {
     cn(
       "relative inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-2 text-sm font-medium transition-colors duration-150",
       isActive
-        ? "text-foreground font-semibold after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-violet-500 after:to-indigo-500"
+        ? "text-foreground font-semibold after:absolute after:inset-x-3 after:-bottom-[1px] after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[var(--primary)] after:to-[var(--primary-end)]"
         : "text-muted-foreground hover:text-foreground"
     );
 
@@ -39,7 +39,7 @@ export default function PublicLayout() {
     <div className="relative min-h-screen flex flex-col text-foreground">
       <AuroraBackground />
 
-      <header className="sticky top-0 z-40 border-b border-slate-900/10 dark:border-white/[0.08] bg-white/75 dark:bg-[#070612]/70 backdrop-blur-2xl">
+      <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-neutral-800 bg-white dark:bg-black">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-3 whitespace-nowrap shrink-0" onClick={fermerMenu}>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-900/10">
@@ -92,7 +92,7 @@ export default function PublicLayout() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden border-t border-slate-900/10 dark:border-white/[0.08] bg-white/90 dark:bg-[#070612]/95 backdrop-blur-2xl">
+          <div className="md:hidden border-t border-slate-200 dark:border-neutral-800 bg-white dark:bg-black">
             <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-3">
               <NavLink to="/" end onClick={fermerMenu} className={mobileLinkCls}>
                 <HomeIcon size={16} /> Accueil
@@ -117,7 +117,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="mt-12 border-t border-slate-900/10 dark:border-white/[0.08] bg-white/60 dark:bg-[#070612]/55 backdrop-blur-2xl">
+      <footer className="mt-12 border-t border-slate-200 dark:border-neutral-800 bg-white dark:bg-black">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-7 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="flex items-center gap-3.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-slate-900/10">
@@ -145,6 +145,27 @@ export default function PublicLayout() {
           <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPinIcon size={14} className="text-primary" />
             <span>Fianarantsoa – Fenomby · Côte Est, Madagascar</span>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-200 dark:border-neutral-800">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <span>© {new Date().getFullYear()} Sarhy. Tous droits réservés.</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a
+                href="mailto:anasarhy@gmail.com"
+                className="hover:text-foreground transition-colors"
+              >
+                Email : anasarhy@gmail.com
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="tel:0343690180"
+                className="hover:text-foreground transition-colors"
+              >
+                Tél : 0343690180
+              </a>
+            </div>
           </div>
         </div>
       </footer>

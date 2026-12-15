@@ -3,7 +3,6 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { useToast } from "../ToastContext";
 import api, { messageErreur } from "../api";
-import ThemeSwitch from "../components/ThemeSwitch";
 import AuroraBackground from "@/components/AuroraBackground";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -66,29 +65,23 @@ export default function Login() {
       <AuroraBackground />
 
       <div className="glass-bento-frame relative z-10 w-full max-w-[440px]">
-        <div className="halftone-dots-cobalt pointer-events-none absolute inset-0 opacity-25 dark:opacity-70" aria-hidden="true" />
-        <div className="halftone-dots-copper pointer-events-none absolute inset-0 opacity-25 dark:opacity-65" aria-hidden="true" />
-
         <div className="relative z-10 p-6 sm:p-8 space-y-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-md ring-1 ring-slate-900/10">
-                <img
-                  src="/logo-fce.png"
-                  alt="Logo officiel FCE"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div className="min-w-0">
-                <h1 className="text-lg font-bold tracking-tight text-foreground leading-tight">
-                  Gare FCE Fianarantsoa
-                </h1>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Espace personnel · Connexion
-                </p>
-              </div>
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-md ring-1 ring-slate-900/10">
+              <img
+                src="/logo-fce.png"
+                alt="Logo officiel FCE"
+                className="h-full w-full object-contain"
+              />
             </div>
-            <ThemeSwitch />
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold tracking-tight text-foreground leading-tight">
+                Gare FCE Fianarantsoa
+              </h1>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Espace personnel · Connexion
+              </p>
+            </div>
           </div>
 
           {error && (
@@ -151,7 +144,7 @@ export default function Login() {
           <div className="text-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-foreground hover:underline"
             >
               <ArrowLeftIcon size={14} /> Retour à la page d'accueil
             </Link>

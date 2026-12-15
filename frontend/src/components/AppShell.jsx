@@ -47,13 +47,13 @@ function SidebarNavItem({ item, pathname, search, compact, closeMobile }) {
         "group relative flex items-center rounded-xl text-[13px] transition-all duration-150 border",
         compact ? "justify-center h-10 w-11 mx-auto px-0" : "gap-2.5 px-2.5 py-2 w-full",
         isActive
-          ? "bg-gradient-to-r from-[#9333ea] via-[#7c3aed] to-[#2563eb] text-white font-bold border-violet-300/60 dark:border-violet-400/50 shadow-[0_8px_22px_-4px_rgba(124,58,237,0.65)]"
-          : "font-medium text-foreground/85 border-transparent hover:bg-violet-500/12 dark:hover:bg-violet-500/18 hover:text-violet-700 dark:hover:text-violet-200 hover:border-violet-500/25"
+          ? "bg-gradient-to-r from-[var(--primary)] to-[var(--primary-end)] text-primary-foreground font-bold border-[var(--primary-border)] shadow-[0_6px_18px_-4px_var(--primary-glow)]"
+          : "font-medium text-foreground/85 border-transparent hover:bg-[var(--primary-soft)] hover:text-accent-foreground hover:border-[var(--primary-border)]"
       )}
     >
       {!compact && isActive && (
         <span
-          className="h-4 w-1 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9] shrink-0"
+          className="h-4 w-1 rounded-full bg-current opacity-80 shrink-0"
           aria-hidden="true"
         />
       )}
@@ -62,7 +62,7 @@ function SidebarNavItem({ item, pathname, search, compact, closeMobile }) {
           size={compact ? 18 : 16}
           className={cn(
             "shrink-0 transition-transform duration-150",
-            isActive ? "text-white scale-105" : "opacity-80 group-hover:opacity-100"
+            isActive ? "scale-105" : "opacity-80 group-hover:opacity-100"
           )}
         />
       )}
@@ -77,7 +77,7 @@ function SidebarNavItem({ item, pathname, search, compact, closeMobile }) {
               ? "absolute -top-1 -right-1 px-1 min-w-[17px] h-[17px] text-[9.5px] justify-center"
               : "px-1.5 py-0.5 text-[10.5px]",
             isActive
-              ? "bg-white text-violet-700 border-white font-extrabold shadow-sm hover:bg-white"
+              ? "bg-white text-slate-900 border-white font-extrabold shadow-sm hover:bg-white"
               : "bg-red-600 text-white border-red-600 font-bold shadow-xs"
           )}
         >
@@ -108,7 +108,7 @@ function SidebarGroup({ group, pathname, search, compact, closeMobile }) {
           title={group.label}
           className={cn(
             "flex items-center justify-center py-0.5 text-[10px]",
-            hasActiveChild ? "text-violet-600 dark:text-violet-300" : "text-muted-foreground/70"
+            hasActiveChild ? "text-accent-foreground" : "text-muted-foreground/70"
           )}
         >
           {GroupIcon ? <GroupIcon size={13} /> : <span className="h-1 w-4 rounded-full bg-current" />}
@@ -138,14 +138,14 @@ function SidebarGroup({ group, pathname, search, compact, closeMobile }) {
         className={cn(
           "flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[11.5px] font-bold uppercase tracking-wider transition-all cursor-pointer border",
           hasActiveChild
-            ? "bg-gradient-to-r from-violet-500/20 via-indigo-500/14 to-blue-500/10 text-violet-800 dark:text-violet-200 border-violet-500/35 shadow-sm"
+            ? "bg-[var(--primary-soft)] text-accent-foreground border-[var(--primary-border)] shadow-sm"
             : "border-transparent text-muted-foreground hover:text-foreground hover:bg-slate-900/5 dark:hover:bg-white/[0.05]"
         )}
       >
         {GroupIcon && (
           <GroupIcon
             size={14}
-            className={cn("shrink-0", hasActiveChild ? "text-violet-600 dark:text-violet-300" : "opacity-85")}
+            className={cn("shrink-0", hasActiveChild ? "text-accent-foreground" : "opacity-85")}
           />
         )}
         <span className="flex-1 truncate">{group.label}</span>
@@ -161,7 +161,7 @@ function SidebarGroup({ group, pathname, search, compact, closeMobile }) {
       </button>
 
       {open && (
-        <div className="ml-2.5 pl-2 border-l-2 border-violet-500/20 dark:border-violet-400/20 flex flex-col gap-1">
+        <div className="ml-2.5 pl-2 border-l-2 border-[var(--primary-border)] flex flex-col gap-1">
           {group.items.map((item) => (
             <SidebarNavItem
               key={item.to}
@@ -270,7 +270,7 @@ export default function AppShell({
             variant="ghost"
             size="icon"
             onClick={() => setCollapsed((v) => !v)}
-            className="hidden lg:inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-500/12"
+            className="hidden lg:inline-flex h-8 w-8 rounded-xl text-muted-foreground hover:text-accent-foreground hover:bg-[var(--primary-soft)]"
             title={collapsed ? "Déplier le menu" : "Réduire le menu"}
             aria-label={collapsed ? "Déplier le menu" : "Réduire le menu"}
             aria-expanded={!collapsed}
@@ -297,7 +297,7 @@ export default function AppShell({
           )}
           title={`${userName} (${roleLabel})`}
         >
-          <span className="shrink-0 text-violet-600 dark:text-violet-300">{roleIcon}</span>
+          <span className="shrink-0 text-accent-foreground">{roleIcon}</span>
           {!compact && (
             <span className="truncate font-medium text-foreground/85">
               {userName} <span className="text-muted-foreground">({roleLabel})</span>
@@ -334,7 +334,7 @@ export default function AppShell({
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="no-print sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-slate-900/10 dark:border-white/[0.08] bg-white/85 dark:bg-[#070612]/88 backdrop-blur-2xl px-3 sm:px-5 py-2">
+        <header className="no-print sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-neutral-800 bg-white dark:bg-black px-3 sm:px-5 py-2">
           <div className="flex items-center gap-2 min-w-0">
             <Button
               type="button"
@@ -392,7 +392,7 @@ export default function AppShell({
                   aria-label="Notifications"
                   aria-expanded={notifOpen}
                 >
-                  <Bell size={15} className={totalNotifCount > 0 ? "text-violet-600 dark:text-violet-300" : ""} />
+                  <Bell size={15} className={totalNotifCount > 0 ? "text-accent-foreground" : ""} />
                   {totalNotifCount > 0 && (
                     <Badge
                       variant="destructive"
@@ -404,7 +404,7 @@ export default function AppShell({
                 </Button>
 
                 {notifOpen && (
-                  <div className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl border border-slate-900/12 dark:border-white/[0.14] bg-white/95 dark:bg-[#0d0c1d]/95 backdrop-blur-2xl shadow-2xl p-2 z-50">
+                  <div className="absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xl p-2 z-50">
                     <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-900/10 dark:border-white/[0.08] mb-1.5">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         Notifications
@@ -429,7 +429,7 @@ export default function AppShell({
                               setNotifOpen(false);
                               navigate(n.to);
                             }}
-                            className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-violet-500/12 dark:hover:bg-violet-500/18 transition-colors cursor-pointer"
+                            className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-[var(--primary-soft)] transition-colors cursor-pointer"
                           >
                             <div className="min-w-0">
                               <div className="font-semibold text-foreground truncate">{n.label}</div>

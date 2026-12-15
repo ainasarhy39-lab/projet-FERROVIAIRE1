@@ -11,13 +11,12 @@ export default function StatusMessage({ status, onClose }) {
   }, [status, onClose]);
 
   if (!status) return null;
-  const delay = status.type === "success" ? 4000 : 6000;
   return (
     <div className="toast-stack" role="status" aria-live="polite">
       <div className={`toast-card ${status.type || "info"}`}>
         <div className="toast-row">
           <div className="toast-icon">
-            {status.type === "success" ? <CheckCircleIcon size={17} /> : <AlertIcon size={17} />}
+            {status.type === "success" ? <CheckCircleIcon size={16} /> : <AlertIcon size={16} />}
           </div>
           <div className="toast-body">
             <div className="toast-text">{status.text}</div>
@@ -25,9 +24,6 @@ export default function StatusMessage({ status, onClose }) {
           <button type="button" className="toast-close" aria-label="Fermer" onClick={onClose}>
             <XIcon size={14} />
           </button>
-        </div>
-        <div className="toast-progress" aria-hidden="true">
-          <div className="toast-progress-bar" style={{ animationDuration: `${delay}ms` }} />
         </div>
       </div>
     </div>

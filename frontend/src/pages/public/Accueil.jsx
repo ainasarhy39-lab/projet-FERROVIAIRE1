@@ -59,7 +59,7 @@ export default function Accueil() {
     {
       label: `DÉPART · ${formatDateFR(dateJour)}`,
       value: heureDepart,
-      barGradient: "from-fuchsia-500 via-violet-500 to-purple-600",
+      barGradient: "from-[var(--primary)] to-[var(--primary-end)]",
       pattern: 0,
     },
     {
@@ -94,19 +94,16 @@ export default function Accueil() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/75 to-white/65 dark:from-[#05040d]/85 dark:via-[#05040d]/72 dark:to-[#05040d]/62"
+          className="pointer-events-none absolute inset-0 bg-white/85 dark:bg-black/80"
           aria-hidden="true"
         />
-        {/* Trame halftone interne coin supérieur droit & inférieur gauche */}
-        <div className="halftone-dots-cobalt pointer-events-none absolute inset-0 opacity-30 dark:opacity-75" aria-hidden="true" />
-        <div className="halftone-dots-copper pointer-events-none absolute inset-0 opacity-30 dark:opacity-70" aria-hidden="true" />
 
         {/* Partie supérieure : Hero Split asymétrique */}
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
           {/* Colonne gauche : Grand titre + actions pilules */}
           <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-10 lg:p-14">
             <div className="space-y-5 max-w-xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-violet-600 dark:text-violet-300">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground">
                 <TrainIcon size={14} />
                 <span>Ligne Fianarantsoa – Côte Est · Depuis 1936</span>
               </div>
@@ -138,18 +135,18 @@ export default function Accueil() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <MapPinIcon size={13} className="text-violet-500 dark:text-violet-400" />
-                Fianarantsoa → Manakara · 163 km
+                <MapPinIcon size={13} className="text-accent-foreground" />
+                Fianarantsoa → Fenomby
               </span>
               <span>·</span>
-              <Link to="/reserver?onglet=suivi" className="inline-flex items-center gap-1 font-semibold text-violet-600 dark:text-violet-300 hover:underline">
+              <Link to="/reserver?onglet=suivi" className="inline-flex items-center gap-1 font-semibold text-accent-foreground hover:underline">
                 <SearchIcon size={12} /> Suivre un dossier RES-…
               </Link>
             </div>
           </div>
 
-          {/* Colonne droite : Panneau métriques superposées style référence */}
-          <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-900/10 dark:border-white/[0.08] bg-white/30 dark:bg-white/[0.015] backdrop-blur-xl flex flex-col justify-between">
+          {/* Colonne droite : Panneau métriques superposées */}
+          <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-neutral-800 bg-white/80 dark:bg-black/70 flex flex-col justify-between">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-900/10 dark:border-white/[0.08] flex items-center justify-between gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 DISPONIBILITÉ EN DIRECT
@@ -187,9 +184,9 @@ export default function Accueil() {
           </div>
         </div>
 
-        {/* Partie inférieure du cadre unifié : Grille 3 colonnes séparée par des hairlines 1px */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 border-t border-slate-900/10 dark:border-white/[0.08] divide-y md:divide-y-0 md:divide-x divide-slate-900/10 dark:divide-white/[0.08]">
-          <div className="p-5 sm:p-9 space-y-2.5 bg-gradient-to-tr from-orange-500/10 via-transparent to-transparent dark:from-orange-600/18">
+        {/* Partie inférieure du cadre unifié : Grille 3 colonnes */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 border-t border-slate-200 dark:border-neutral-800 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-neutral-800 bg-white/90 dark:bg-neutral-950/90">
+          <div className="p-5 sm:p-9 space-y-2.5">
             <h2 className="text-lg font-bold tracking-tight text-foreground leading-snug">
               01 · Choix du trajet et calcul tarifaire automatique
             </h2>
@@ -207,7 +204,7 @@ export default function Accueil() {
             </p>
           </div>
 
-          <div className="p-5 sm:p-9 space-y-2.5 bg-gradient-to-tl from-violet-600/10 via-transparent to-transparent dark:from-violet-600/18">
+          <div className="p-5 sm:p-9 space-y-2.5">
             <h2 className="text-lg font-bold tracking-tight text-foreground leading-snug">
               03 · Suivi du dossier et retrait du billet au guichet
             </h2>
@@ -266,7 +263,7 @@ export default function Accueil() {
               </div>
               <Link
                 to="/reserver"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-foreground hover:underline"
               >
                 Faire une demande de réservation <ArrowRightIcon size={15} />
               </Link>
@@ -294,7 +291,7 @@ export default function Accueil() {
                 </div>
                 <Link
                   to="/a-propos"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-foreground hover:underline"
                 >
                   Découvrir les gares et zones <ArrowRightIcon size={15} />
                 </Link>
@@ -322,7 +319,7 @@ export default function Accueil() {
                 </div>
                 <Link
                   to="/a-propos"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-300 hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-foreground hover:underline"
                 >
                   En savoir plus sur la ligne <ArrowRightIcon size={15} />
                 </Link>
@@ -335,7 +332,7 @@ export default function Accueil() {
       {/* Bandeau rapide de suivi */}
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5 sm:px-7">
         <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-          <ClockIcon size={16} className="text-violet-500 dark:text-violet-400 shrink-0" />
+          <ClockIcon size={16} className="text-accent-foreground shrink-0" />
           <span>Vous avez déjà un code RES-… ? Consultez son statut directement en ligne.</span>
         </div>
         <div className="flex flex-wrap gap-2.5">

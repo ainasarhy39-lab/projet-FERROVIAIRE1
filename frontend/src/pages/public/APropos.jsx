@@ -76,15 +76,12 @@ export default function APropos() {
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-5 sm:px-6 lg:px-8 lg:py-10 space-y-8 sm:space-y-12">
-      {/* Cadre Hero Glassmorphisme Architectural */}
+      {/* Cadre Hero simple */}
       <section className="glass-bento-frame">
-        <div className="halftone-dots-cobalt pointer-events-none absolute inset-0 opacity-25 dark:opacity-70" aria-hidden="true" />
-        <div className="halftone-dots-copper pointer-events-none absolute inset-0 opacity-25 dark:opacity-65" aria-hidden="true" />
-
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-10">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-violet-600 dark:text-violet-300">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground">
                 <TrainIcon size={14} />
                 <span>À propos · Chemin de fer Fianarantsoa – Côte Est</span>
               </div>
@@ -182,10 +179,10 @@ export default function APropos() {
                 <Card key={g.id} className="p-4 flex flex-col justify-between gap-2">
                   <div className="flex items-start justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground">
-                      <MapPinIcon size={14} className="text-violet-500 dark:text-violet-400 shrink-0" />
+                      <MapPinIcon size={14} className="text-accent-foreground shrink-0" />
                       <span>{g.nom}</span>
                     </span>
-                    <span className="text-xs font-mono font-bold text-violet-600 dark:text-violet-300 shrink-0">{g.code}</span>
+                    <span className="text-xs font-mono font-bold text-accent-foreground shrink-0">{g.code}</span>
                   </div>
                   <div className="text-xs text-muted-foreground">
                     {g.zone_numero ? `Zone ${g.zone_numero}${g.zone_nom ? ` · ${g.zone_nom}` : ""}` : "Gare du réseau FCE"}
@@ -204,12 +201,12 @@ export default function APropos() {
             <Separator />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                <LayersIcon size={15} className="text-violet-500 dark:text-violet-400" />
+                <LayersIcon size={15} className="text-accent-foreground" />
                 <span>
                   Catégories disponibles : <strong className="text-foreground">{categories.join(" · ")}</strong>
                 </span>
               </div>
-              <Link to="/reserver?onglet=suivi" className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-300 hover:underline">
+              <Link to="/reserver?onglet=suivi" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-foreground hover:underline">
                 Vérifier une réservation existante <ArrowRightIcon size={14} />
               </Link>
             </div>
