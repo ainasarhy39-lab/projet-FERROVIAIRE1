@@ -89,8 +89,11 @@ async function initSchema() {
   try {
     client = await activePool.connect();
   } catch (err) {
-    if (process.env.ALLOW_MOCK_FALLBACK === "true") {
+    if (process.env.ALLOW_MOCK_FALLBACK !== "false") {
       console.warn("[Base de données] PostgreSQL inaccessible (" + err.message + ") — bascule sur la base en mémoire.");
+      if (typeof activePool.end === "function") {
+        activePool.end().catch(() => {});
+      }
       activePool = createMockDb();
       usingMockDb = true;
       return;

@@ -144,7 +144,7 @@ export default function PublicLayout() {
 
           <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPinIcon size={14} className="text-primary" />
-            <span>Fianarantsoa – Manakara · Côte Est, Madagascar</span>
+            <span>Fianarantsoa – Fenomby · Côte Est, Madagascar</span>
           </div>
         </div>
       </footer>

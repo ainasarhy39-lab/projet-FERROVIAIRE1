@@ -86,6 +86,17 @@ export default function Accueil() {
     <div className="mx-auto max-w-7xl px-3 py-5 sm:px-6 lg:px-8 lg:py-10 space-y-8 sm:space-y-10">
       {/* Cadre Glassmorphisme Architectural unifié (fidèle au design de référence) */}
       <section className="glass-bento-frame">
+        {/* Photo de la façade FCE en arrière-plan */}
+        <img
+          src="/images/gare-facade.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/75 to-white/65 dark:from-[#05040d]/85 dark:via-[#05040d]/72 dark:to-[#05040d]/62"
+          aria-hidden="true"
+        />
         {/* Trame halftone interne coin supérieur droit & inférieur gauche */}
         <div className="halftone-dots-cobalt pointer-events-none absolute inset-0 opacity-30 dark:opacity-75" aria-hidden="true" />
         <div className="halftone-dots-copper pointer-events-none absolute inset-0 opacity-30 dark:opacity-70" aria-hidden="true" />
@@ -101,7 +112,8 @@ export default function Accueil() {
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] leading-[1.08]">
-                Voyagez au cœur des Hautes Terres jusqu'à l'océan Indien.
+                Efa Ela Nitaterana . . .
+                <span className="block pl-6 sm:pl-12">. . . Sady Mbola hianteherana</span>
               </h1>
 
               <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-md">
