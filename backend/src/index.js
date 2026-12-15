@@ -96,7 +96,9 @@ if (fs.existsSync(distPath)) {
 // Toutes les erreurs des routes arrivent ici et repartent en JSON avec un message lisible.
 app.use(errorHandler);
 
-const PORT = 3000;
+const PORT = process.env.DYNO
+  ? Number(process.env.PORT) || 3000
+  : Number(process.env.DEFAULT_APP_PORT || process.env.PORT) || 3000;
 const server = http.createServer(app);
 initRealtime(server);
 initSchema().then(() => {
